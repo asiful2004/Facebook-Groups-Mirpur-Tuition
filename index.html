@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook Groups Mirpur Tuition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+background:linear-gradient(135deg,#eef2ff,#f8fafc);
+padding:20px
+}
+
+.header{text-align:center;margin-bottom:30px}
+.header h1{font-size:28px;font-weight:600}
+.header p{color:#666;font-size:14px;margin-top:5px}
+
+.container{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fff;
+border-radius:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:0;left:0;width:100%;height:5px;
+background:linear-gradient(90deg,#1877f2,#42a5f5);
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+.top-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:10px;
+}
+
+.logo{
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#1877f2;
+ color:#fff;
+ font-weight:600;
+ font-size:14px;
+}
+
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.serial{
+ font-size:14px;
+ color:#999;
+}
+
+.group-name{
+font-size:16px;
+font-weight:600;
+margin-bottom:5px
+}
+
+.members{
+font-size:13px;
+color:#777;
+margin-bottom:15px
+}
+
+.join-btn{
+display:block;
+text-align:center;
+text-decoration:none;
+background:linear-gradient(90deg,#1877f2,#42a5f5);
+color:#fff;
+padding:10px;
+border-radius:10px;
+font-size:14px;
+transition:0.3s;
+}
+
+.join-btn:hover{opacity:0.9}
+
+.footer{
+text-align:center;
+margin-top:40px;
+color:#888;
+font-size:13px
+}
+
+.footer a{
+color:#1877f2;
+text-decoration:none;
+font-weight:500
+}
+
+@media(max-width:500px){
+.header h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🔥 Facebook Groups Mirpur Tuition</h1>
+<p>Join top communities & grow your network</p>
+</div>
+
+<div class="container" id="groupContainer"></div>
+
+<div class="footer">
+© <span id="year"></span> Tuition Media | Developed by 
+<a href="https://arodx.com" target="_blank">arodx.com</a>
+</div>
+
+<script>
+const groups = [
+{name:"Tuition Wanted(Kallyanpur, Mirpur,60 feet,Agargaon, Shyamoli)",members:"39.8K members",link:"https://www.facebook.com/groups/437298978692580/?__tn__=%2Cd"},
+{name:"Mirpur 1 Tuition Group(মিরপুর ১ টিউশন গ্রুপ)",members:"39.8K members",link:"https://www.facebook.com/groups/1131545845395721/?__tn__=%2Cd"},
+{name:"Tuition at Mirpur 1,2,6,10,11,12,13,14",members:"39.8K members",link:"https://www.facebook.com/groups/2589713734538338/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Media (মিরপুর টিউশন মিডিয়া)",members:"39.8K members",link:"https://www.facebook.com/groups/976533970080835/?__tn__=%2Cd"},
+{name:"📗Mirpur-2,10 Tuition [Agargaon,Shewrapara,60 feet]= মিরপুর-২,১০ টিউশন 🔥",members:"39.8K members",link:"https://www.facebook.com/groups/394959786998124/?__tn__=%2Cd"},
+{name:"Home Tuition/Tutor Mirpur Area/ হোম টিউশন/ টিউটর মিরপুর এরিয়া",members:"39.8K members",link:"https://www.facebook.com/groups/761975296336453/?__tn__=%2Cd"},
+{name:"✅Tuition Wanted-Dhaka(Khilgaon,Rampura,Banasree,,Mirpur,uttara,Jatrabari)",members:"39.8K members",link:"https://www.facebook.com/groups/1576152666838974/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Hub == মিরপুর হোম টিউটর 💥",members:"39.8K members",link:"https://www.facebook.com/groups/645870354464073/?__tn__=%2Cd"},
+{name:"📗Mirpur-6,10,11,12 Tuition [Pallabi,Kalshi,Rupnagar]= মিরপুর-১১,১২ টিউশন🔥",members:"39.8K members",link:"https://www.facebook.com/groups/1632496980676355/?__tn__=%2Cd"},
+{name:"📘Mirpur-2,6,7,10,11,12 Tuition (Rupnagar,Eastern,Alubdi,Kalshi,DOHS)✌️",members:"39.8K members",link:"https://www.facebook.com/groups/1424879065496421/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Hub > মিরপুর টিউশন হাব, ঢাকা💥",members:"39.8K members",link:"https://www.facebook.com/groups/1664475520854997/?__tn__=%2Cd"},
+{name:"Tuition Wanted (Mirpur Zone) মিরপুর এরিয়া",members:"39.8K members",link:"https://www.facebook.com/groups/677957731286164/?__tn__=%2Cd"},
+{name:"Shyamoli-Kallyanpur-Mirpur Tuition-শ্যামলী-কল্যাণপুর-মিরপুর টিউশন💥",members:"39.8K members",link:"https://www.facebook.com/groups/1098897488385795/?__tn__=%2Cd"},
+{name:"Mirpur Tuition, Tutors || মিরপুর টিউশন, টিউটর'স 💥",members:"39.8K members",link:"https://www.facebook.com/groups/802183804084198/?__tn__=%2Cd"},
+{name:"Mirpur Tution",members:"39.8K members",link:"https://www.facebook.com/groups/763450817989857/?__tn__=%2Cd"},
+{name:"📒Mirpur-10,13,14 Tuition [Kachukhet,Vashantek,Nirjhar] মিরপুর-১৩,১৪ টিউশন",members:"39.8K members",link:"https://www.facebook.com/groups/3773947016177318/?__tn__=%2Cd"},
+{name:"Tuition Hub( Mirpur, shewrapara,farmgate,Hatirpul,Kolabagan,Dhanmondi,",members:"39.8K members",link:"https://www.facebook.com/groups/689643723155413/?__tn__=%2Cd"},
+{name:"Mirpur Tuition",members:"39.8K members",link:"https://www.facebook.com/groups/604862531774828/?__tn__=%2Cd"},
+{name:"MIRPUR TUITION ZONE (মিরপুর টিউশন)(SHEWRAPARA/KAJIPARA/AGARGAON/KAFRUL)   ",members:"39.8K members",link:"https://www.facebook.com/groups/883546227858309/?__tn__=%2Cd"},
+{name:"টিউশন সেবা (মিরপুর +মোহাম্মদপুর এরিয়া)",members:"39.8K members",link:"https://www.facebook.com/groups/619437658833019/?__tn__=%2Cd"},
+{name:"মিরপুর টিউটর্স (Mirpur Tutors)",members:"39.8K members",link:"https://www.facebook.com/groups/devils.tea.stall/?__tn__=%2Cd"},
+{name:"Mirpur Tuition",members:"39.8K members",link:"https://www.facebook.com/groups/615707020814186/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Media",members:"39.8K members",link:"https://www.facebook.com/groups/629936205336633/?__tn__=%2Cd"},
+{name:"Mirpur tuition",members:"39.8K members",link:"https://www.facebook.com/groups/831124984593042/?__tn__=%2Cd"},
+{name:"Mirpur,Kallyanpur, Mohammadpur Tuition / Tutor(মিরপুর, মোহাম্মদপুর টিউশন",members:"39.8K members",link:"https://www.facebook.com/groups/1360833141531226/?__tn__=%2Cd"},
+{name:"📗Mirpur-1,2 Tuition [Darussalam-Kallyanpur-Gabtoli]= মিরপুর-১,২ টিউশন🔥",members:"39.8K members",link:"https://www.facebook.com/groups/1311521513663646/?__tn__=%2Cd"},
+{name:"(মিরপুর-১) সাফল্য টিউশন মিডিয়া(Safollo Tution Media)",members:"39.8K members",link:"https://www.facebook.com/groups/940536320189135/?__tn__=%2Cd"},
+{name:"Tuition Wanted Mirpur",members:"39.8K members",link:"https://www.facebook.com/groups/6074771402551286/?__tn__=%2Cd"},
+{name:"Mirpur Tuition /Tutor - মিরপুর টিউশন টিউটর",members:"39.8K members",link:"https://www.facebook.com/groups/580361414655523/?__tn__=%2Cd"},
+{name:"MIRPUR DOHS TUITION MEDIA _ মিরপুর ডিওএইচএস টিউশন মিডিয়া",members:"39.8K members",link:"https://www.facebook.com/groups/927639408919639/?__tn__=%2Cd"},
+{name:"MIRPUR TUITION HOUSE",members:"39.8K members",link:"https://www.facebook.com/groups/1664048401213811/?__tn__=%2Cd"},
+{name:"Mirpur tutors and tuition (Nest Tutor)",members:"39.8K members",link:"https://www.facebook.com/groups/2039483473209452/?__tn__=%2Cd"},
+{name:"টিউশন সেবা মিরপুর এরিয়া",members:"39.8K members",link:"https://www.facebook.com/groups/1436383637657441/?__tn__=%2Cd"},
+{name:"📒মোহাম্মদপুর টিউশন/টিউটর-Mohammadpur Tuition/Tutor [মিডিয়ামুক্ত টিউশন●MFT]",members:"39.8K members",link:"https://www.facebook.com/groups/165395419839454/?__tn__=%2Cd"},
+{name:"Mirpur tuition 1.0",members:"39.8K members",link:"https://www.facebook.com/groups/1059898308931451/?__tn__=%2Cd"},
+{name:"📘Cantonment-ECB-Matikata-Manikdi-Balughat-Namapara-Mirpur-14 Tuition✍️",members:"39.8K members",link:"https://www.facebook.com/groups/528580412939472/?__tn__=%2Cd"},
+{name:"MIRPUR TUITION",members:"39.8K members",link:"https://www.facebook.com/groups/667568007905601/?__tn__=%2Cd"},
+{name:"Mirpur Tuition ( perfect tutors )",members:"39.8K members",link:"https://www.facebook.com/groups/1676627469514874/?__tn__=%2Cd"},
+{name:"Tuition Mirpur",members:"39.8K members",link:"https://www.facebook.com/groups/786567142405263/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Media",members:"39.8K members",link:"https://www.facebook.com/groups/535616731654580/?__tn__=%2Cd"},
+{name:"Mirpur Tuition 💥💥",members:"39.8K members",link:"https://www.facebook.com/groups/1397487327381245/?__tn__=%2Cd"},
+{name:"Mirpur Tuition Media",members:"39.8K members",link:"https://www.facebook.com/groups/1484784288618903/?__tn__=%2Cd"},
+{name:"📔Mirpur-6,7,10,11,12 [DOHS-Pallabi-Kalshi Tuition]= মিরপুর-৬,৭,১১,১২ টিউশন🔥",members:"39.8K members",link:"https://www.facebook.com/groups/631800492600327/?__tn__=%2Cd"},
+{name:"MIRPUR TUITION",members:"39.8K members",link:"https://www.facebook.com/groups/1026488621548418/?__tn__=%2Cd"},
+{name:"Tuition Wanted UT (Mirpur)",members:"39.8K members",link:"https://www.facebook.com/groups/1091445413131182/?__tn__=%2Cd"},
+{name:"Kallyanpur, shyamol Mirpur tuition media",members:"39.8K members",link:"https://www.facebook.com/groups/999151208068199/?__tn__=%2Cd"},
+{name:"Mirpur Tuition 💥",members:"39.8K members",link:"https://www.facebook.com/groups/mirpurtuition/?__tn__=%2Cd"},
+{name:"MIRPUR DOHS TUITION / ডিওএইচএস হোম টিউটরs, ঢাকা✍️",members:"39.8K members",link:"https://www.facebook.com/groups/1876509343201495/?__tn__=%2Cd"},
+{name:"Mirpur tuition",members:"39.8K members",link:"https://www.facebook.com/groups/3371041126473025/?__tn__=%2Cd"},
+{name:"Mirpur Tuition",members:"39.8K members",link:"https://www.facebook.com/groups/3906274049496582/?__tn__=%2Cd"},
+];
+
+const container = document.getElementById('groupContainer');
+
+groups.forEach((group,index)=>{
+
+const card = document.createElement('div');
+card.className='card';
+
+const logoContent = group.logo
+  ? `<img src="${group.logo}" alt="logo">`
+  : `<span>${index+1}</span>`;
+
+card.innerHTML=`
+<div class="top-row">
+  <div class="logo">${logoContent}</div>
+  <div class="serial">#${index+1}</div>
+</div>
+<div class="group-name">${group.name}</div>
+<div class="members">${group.members}</div>
+<a href="${group.link}" target="_blank" rel="noopener noreferrer" class="join-btn">Join Group</a>
+`;
+
+container.appendChild(card);
+});
+
+// Auto year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
